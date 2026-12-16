@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>読書ペース計算</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>読書ペース計算</h1>
+    </header>
+
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="section-title">本の情報</h2>
+      <form id="pace-form" class="form">
+        <div class="form-group">
+          <label for="book-title">本のタイトル</label>
+          <input type="text" id="book-title" name="bookTitle" placeholder="例: 吾輩は猫である">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="total-pages">総ページ数</label>
+            <input type="number" id="total-pages" name="totalPages" min="1" inputmode="numeric" placeholder="例: 300">
+          </div>
+
+          <div class="form-group">
+            <label for="current-page">現在のページ</label>
+            <input type="number" id="current-page" name="currentPage" min="0" inputmode="numeric" placeholder="例: 50">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="target-date">読了目標日</label>
+          <input type="date" id="target-date" name="targetDate">
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="section-title">計算結果</h2>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-label">残りページ数</span>
+          <span id="remaining-pages" class="result-value">--</span>
+        </div>
+
+        <div class="result-item">
+          <span class="result-label">残り日数</span>
+          <span id="remaining-days" class="result-value">--</span>
+        </div>
+
+        <div class="result-item">
+          <span class="result-label">1日あたりの必要ページ数</span>
+          <span id="pages-per-day" class="result-value">--</span>
+        </div>
+
+        <div class="result-item">
+          <span class="result-label">進捗率</span>
+          <span id="progress-rate" class="result-value">--</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
